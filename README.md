@@ -2,8 +2,6 @@
 
 DevOps Release Tracker is a Spring Boot backend project built to showcase release management, project ownership, and deployment status monitoring in a way that aligns closely with DevOps and release orchestration teams such as AutoRABIT.
 
-## Why this project is resume-worthy
-
 - Demonstrates layered Spring Boot architecture using controller, service, repository, DTO, model, config, and exception packages
 - Implements JWT authentication and role-based access for `ADMIN` and `DEVELOPER`
 - Models real release lifecycle states: `PENDING`, `IN_PROGRESS`, `DEPLOYED`, and `FAILED`
@@ -134,9 +132,9 @@ mvn spring-boot:run -Dspring-boot.run.profiles=mysql
 
 ```json
 {
-  "name": "Rahul Sharma",
-  "email": "rahul@example.com",
-  "password": "Rahul@123",
+  "name": "Sindhiya",
+  "email": "sindhiya@example.com",
+  "password": "sindhiya@123",
   "role": "DEVELOPER"
 }
 ```
