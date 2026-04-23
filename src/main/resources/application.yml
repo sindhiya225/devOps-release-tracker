@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: devops-release-tracker
+  datasource:
+    url: jdbc:h2:mem:devopsdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ZGV2b3BzLXJlbGVhc2UtdHJhY2tlci1zZWNyZXQta2V5LWZvci1kZW1vLXB1cnBvc2VzLTEyMzQ1Njc4OTA=
+    expiration-ms: 86400000
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/devops_release_tracker
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+---
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    url: jdbc:mysql://localhost:3306/devops_release_tracker
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver

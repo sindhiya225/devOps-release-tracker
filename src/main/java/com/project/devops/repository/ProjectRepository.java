@@ -1,0 +1,15 @@
+package com.project.devops.repository;
+
+import com.project.devops.model.Project;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface ProjectRepository extends JpaRepository<Project, Long> {
+
+    boolean existsByNameIgnoreCase(String name);
+
+    @EntityGraph(attributePaths = "assignedUsers")
+    Optional<Project> findWithAssignedUsersById(Long id);
+}
